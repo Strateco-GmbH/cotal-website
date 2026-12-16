@@ -1,0 +1,20 @@
+# Netlify: statischer Build (adapter-static). Yarn 4 kommt über Corepack,
+# die Version steht in package.json unter "packageManager".
+[build]
+  command = "yarn build"
+  publish = "build"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# Dateien mit Hash im Namen ändern sich nie und dürfen dauerhaft gecacht werden.
+[[headers]]
+  for = "/_app/immutable/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

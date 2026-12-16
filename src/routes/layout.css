@@ -1,0 +1,278 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@plugin 'daisyui' {
+	themes: false;
+	logs: false;
+	include: button;
+}
+@plugin 'daisyui/theme' {
+	name: 'cotal';
+	default: true;
+	color-scheme: light;
+	--color-base-100: oklch(100% 0 0);
+	--color-base-200: oklch(97.2% 0.005 250);
+	--color-base-300: oklch(93.5% 0.008 250);
+	--color-base-content: oklch(24% 0.02 285);
+	--color-primary: oklch(38% 0.13 20);
+	--color-primary-content: oklch(98% 0.005 20);
+	--color-secondary: oklch(45% 0.02 285);
+	--color-secondary-content: oklch(98% 0 0);
+	--color-accent: oklch(38% 0.13 20);
+	--color-accent-content: oklch(98% 0.005 20);
+	--color-neutral: oklch(26% 0.02 285);
+	--color-neutral-content: oklch(96% 0.005 285);
+	--color-info: oklch(60% 0.09 240);
+	--color-success: oklch(58% 0.12 160);
+	--color-warning: oklch(70% 0.14 80);
+	--color-error: oklch(55% 0.18 25);
+	--radius-selector: 0.5rem;
+	--radius-field: 0.5rem;
+	--radius-box: 1rem;
+	--border: 1px;
+}
+
+@theme {
+	--font-sans: 'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+	/* COTAL-Farben aus dem Bestand */
+	--color-cotal: #881816;
+	--color-cotal-900: #6a1210;
+	--color-cotal-50: #f7eceb;
+	--color-cotal-100: #eed6d4;
+	--color-ink: #232026;
+	--color-mist: #f5f5f6;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		/* Höhe des Sticky-Headers */
+		scroll-padding-top: 4rem;
+		@media (min-width: 40rem) {
+			scroll-padding-top: 5rem;
+		}
+		@media (min-width: 64rem) {
+			scroll-padding-top: 6rem;
+		}
+	}
+	body {
+		text-rendering: optimizeLegibility;
+		-webkit-font-smoothing: antialiased;
+	}
+	:focus-visible {
+		outline: 2px solid var(--color-cotal);
+		outline-offset: 3px;
+	}
+	::selection {
+		background: var(--color-cotal);
+		color: #fff;
+	}
+}
+
+/* Markerstift-Hinterlegung für das rotierende Hero-Wort */
+.marker {
+	position: relative;
+	display: inline-block;
+	background-image: linear-gradient(var(--marker-color, var(--color-cotal-100)), var(--marker-color, var(--color-cotal-100)));
+	background-repeat: no-repeat;
+	background-position: 0 88%;
+	background-size: var(--marker-fill, 0%) 62%;
+}
+
+.marker-dark {
+	--marker-color: rgba(136, 24, 22, 0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.marker,
+	.marker * {
+		transition: none !important;
+		animation: none !important;
+	}
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+/* Hauptnavigation: Unterstreichung wächst beim Hover von links nach rechts */
+.nav-link {
+	position: relative;
+	display: inline-block;
+	padding: 0.65rem 0.9rem;
+	font-size: 0.97rem;
+	font-weight: 500;
+	letter-spacing: 0.01em;
+	color: var(--color-ink);
+	transition: color 180ms ease;
+}
+.nav-link::after {
+	content: '';
+	position: absolute;
+	left: 0.9rem;
+	right: 0.9rem;
+	bottom: 0.3rem;
+	height: 2px;
+	background: var(--color-cotal);
+	transform: scaleX(0);
+	transform-origin: left center;
+	transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover,
+.nav-link--active {
+	color: var(--color-cotal);
+}
+.nav-link:hover::after,
+.nav-link--active::after {
+	transform: scaleX(1);
+}
+
+/* ─── Kundenlogos: immer farbig, Hover zoomt leicht ───────────────── */
+.client-logo {
+	transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+li:hover .client-logo {
+	transform: scale(1.08);
+}
+
+/* ─── Referenzkarten: Karten in Bordeaux-Rot ──────────────────────── */
+.ref-card {
+	border: 1px solid color-mix(in oklab, var(--color-cotal) 28%, white);
+	background: color-mix(in oklab, var(--color-cotal) 6%, white);
+	transition:
+		border-color 260ms ease,
+		background-color 260ms ease;
+}
+
+.ref-card:hover {
+	border-color: color-mix(in oklab, var(--color-cotal) 45%, white);
+	background: color-mix(in oklab, var(--color-cotal) 9%, white);
+}
+
+/* ─── Call-to-Actions: eine Größe, drei Varianten ─────────────────── */
+.btn-cta-primary,
+.btn-cta-outline,
+.btn-cta-ghost {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-height: 3rem;
+	padding: 0.75rem 1.5rem;
+	border-radius: var(--radius-field, 0.5rem);
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	white-space: nowrap;
+	border: 1px solid transparent;
+	transition:
+		background-color 200ms ease,
+		color 200ms ease,
+		border-color 200ms ease;
+}
+
+/* Rot: Hover wird die Fläche weiß, Schrift dunkel. Der rote Rand hält den Button auf
+   weißem Grund sichtbar. */
+.btn-cta-primary {
+	background: var(--color-cotal);
+	color: #fff;
+}
+
+.btn-cta-primary:hover,
+.btn-cta-primary:focus-visible {
+	background: #fff;
+	border-color: var(--color-cotal);
+	color: var(--color-ink);
+}
+
+/* Umrandet, auf dunklem Grund */
+.btn-cta-outline {
+	border-color: color-mix(in oklab, white 40%, transparent);
+	background: transparent;
+	color: #fff;
+}
+
+.btn-cta-outline:hover,
+.btn-cta-outline:focus-visible {
+	background: #fff;
+	border-color: #fff;
+	color: var(--color-ink);
+}
+
+/* Ruhiger Textlink mit Fläche, auf hellem Grund: Hover helles Grau */
+.btn-cta-ghost {
+	background: color-mix(in oklab, var(--color-ink) 5%, white);
+	color: var(--color-cotal);
+}
+
+.btn-cta-ghost:hover,
+.btn-cta-ghost:focus-visible {
+	background: color-mix(in oklab, var(--color-ink) 9%, white);
+	color: var(--color-cotal);
+}
+
+/* ─── Scroll-Fade: Bereiche blenden beim Eintritt ein ─────────────── */
+/* Nur mit JavaScript, sonst bliebe der Inhalt ausgeblendet */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+	[data-fade] {
+		transition:
+			opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	[data-fade]:not(.is-visible) {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.client-logo {
+		transition: none;
+	}
+}
+
+/* ─── Dunkle Farbflächen: dezenter Verlauf von Ink zu leicht aufgehelltem Ink ── */
+.section-ink {
+	background-image: linear-gradient(
+		160deg,
+		var(--color-ink) 0%,
+		color-mix(in oklab, var(--color-ink) 92%, white) 55%,
+		color-mix(in oklab, var(--color-ink) 85%, white) 100%
+	);
+}
+
+/* ─── Mobil: iOS zoomt bei Feldern unter 16px, Karussell breiter ───── */
+@media (max-width: 640px) {
+	input,
+	textarea,
+	select {
+		font-size: 16px;
+	}
+
+	/* Formularfelder groß genug zum Antippen */
+	input:not([type='checkbox']):not([type='radio']),
+	select {
+		min-height: 48px;
+	}
+}
+
+/* ─── Kein horizontales Überlaufen ────────────────────────────────── */
+html,
+body {
+	overflow-x: clip;
+}
+
+img {
+	max-width: 100%;
+}
+
+/* ─── Lieber umbrechen als abschneiden ────────────────────────────── */
+p,
+li,
+h1,
+h2,
+h3 {
+	overflow-wrap: break-word;
+}
